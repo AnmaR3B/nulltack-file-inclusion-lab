@@ -1,0 +1,41 @@
+{
+  "id": "06",
+  "slug": "extensions-null-bytes",
+  "title": "Extensions & Null Bytes",
+  "difficulty": "intermediate",
+  "minutes": 30,
+  "summary": "Why %00 died in 2010, and the extension tricks that still work today.",
+  "endpoint": "/vuln/lab06.php",
+  "related": [
+    "Null byte history",
+    "Extension validation"
+  ],
+  "objectives": [
+    "Explain why %00 truncation fails on PHP 8.",
+    "Show that an extension allowlist is not a traversal defence.",
+    "Capture the flag through the allowed extension."
+  ],
+  "sections": [
+    "02-theory"
+  ],
+  "challenge": "Exploit the vulnerable endpoint and submit the NT{...} flag you recover.",
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "flag",
+      "points": 100,
+      "answer_sha256": "3b1134852ced6b52bf7b2341466fcc626db1cb0c70fba79dce6fbca305bc5e41",
+      "hints": [
+        {
+          "text": "A null byte no longer truncates paths on PHP 8 \u2014 don't rely on %00."
+        },
+        {
+          "text": "The extension allowlist accepts .txt, but never checks for traversal."
+        },
+        {
+          "text": "?page=../secret/flag06.txt"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+# NullTack — Front controller
+Options -Indexes -MultiViews
+Require all granted
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /nulltack-file-inclusion-lab/public/
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+# Never serve dotfiles
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>

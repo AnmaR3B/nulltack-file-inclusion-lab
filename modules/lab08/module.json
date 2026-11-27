@@ -1,0 +1,83 @@
+{
+  "id": "08",
+  "slug": "defense-mitigation",
+  "title": "Defense & Mitigation",
+  "difficulty": "intermediate",
+  "minutes": 35,
+  "summary": "Compare vulnerable and fixed code; pick the right remediation and validate it.",
+  "endpoint": "/vuln/lab08.php",
+  "related": [
+    "Allowlisting",
+    "open_basedir",
+    "Least privilege"
+  ],
+  "objectives": [
+    "Identify the weakness in each vulnerable snippet.",
+    "Choose allowlisting and canonicalise-then-compare as fixes.",
+    "Validate the remediation."
+  ],
+  "sections": [
+    "02-theory"
+  ],
+  "challenge": "Identify the two changes that actually prevent file inclusion.",
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "multi",
+      "points": 100,
+      "reveal": "Flag: NT{canonicalise_then_compare}",
+      "answer": [
+        "b",
+        "d"
+      ],
+      "prompt": "Two of these four changes actually stop file inclusion. Select both.",
+      "options": [
+        {
+          "id": "a",
+          "label": "Strip '../' from the input once with str_replace()"
+        },
+        {
+          "id": "b",
+          "label": "Map the user's key to a fixed allowlist of filenames"
+        },
+        {
+          "id": "c",
+          "label": "Check the filename ends with an approved extension"
+        },
+        {
+          "id": "d",
+          "label": "realpath() the path, then confirm it starts with the base directory"
+        }
+      ],
+      "snippets": [
+        {
+          "label": "Vulnerable",
+          "code": "include(__DIR__.'/pages/'.$_GET['page']);"
+        },
+        {
+          "label": "Weak fix (still bypassable)",
+          "code": "$p = str_replace('../','',$_GET['page']);\ninclude(__DIR__.'/pages/'.$p);"
+        },
+        {
+          "label": "Secure \u2014 allowlist map",
+          "code": "$pages=['home'=>'home.php','about'=>'about.php'];\ninclude __DIR__.'/pages/'.($pages[$_GET['page']] ?? 'home.php');"
+        },
+        {
+          "label": "Secure \u2014 canonicalise then compare",
+          "code": "$base=realpath(__DIR__.'/pages');\n$real=realpath($base.'/'.$_GET['page']);\nif($real && str_starts_with($real,$base.DIRECTORY_SEPARATOR)) include $real;"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Two options still let ../ through \u2014 eliminate those."
+        },
+        {
+          "text": "A real control removes the attacker's ability to supply a path, or verifies the resolved path."
+        },
+        {
+          "text": "The allowlist map and the realpath-then-prefix check are the two that hold."
+        }
+      ]
+    }
+  ]
+}

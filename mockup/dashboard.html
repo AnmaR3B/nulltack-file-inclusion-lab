@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<!-- © 2026 NullTack — nulltack.com | For authorised use only. See LICENSE. -->
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="NullTack — nulltack.com">
+<title>NullTack — File Inclusion Lab</title>
+<link rel="stylesheet" href="assets/nulltack.css">
+</head><body>
+<div class="nt-app">
+
+<aside class="nt-side">
+  <div class="nt-brand">
+    <svg class="nt-logo" viewBox="0 0 48 48" aria-label="NullTack"><rect x="8" y="6" width="32" height="12" rx="2.5" fill="#FF8C00"/><path d="M10 24 l7 -12 h8 l-7 12 z" fill="#FF8C00"/><path d="M23 24 l7 -12 h8 l-7 12 z" fill="#FF8C00"/><polygon points="10,26 22,26 16,38" fill="#FF8C00"/><polygon points="26,26 38,26 32,38" fill="#FF8C00"/></svg>
+    <b>Null<span>Tack</span></b>
+  </div>
+  <div class="nt-tag">Hack to Learn. Learn to Defend.</div>
+  <div class="nt-navgrp">Course</div>
+  <nav class="nt-nav">
+    <a class="active" href="#">▦ Dashboard</a>
+  </nav>
+  <div class="nt-navgrp">Labs</div>
+  <nav class="nt-nav">
+    <a href="#">01 · Intro to LFI <span class="tick done">●</span></a>
+    <a href="#">02 · Stream Wrappers <span class="tick done">●</span></a>
+    <a href="#">03 · Remote File Inclusion <span class="tick now">◐</span></a>
+    <a href="#">04 · Log &amp; Session Poisoning <span class="tick todo">○</span></a>
+    <a href="#">05 · Traversal &amp; Filters <span class="tick todo">○</span></a>
+    <a href="#">06 · Extensions &amp; Null Bytes <span class="tick todo">○</span></a>
+    <a href="#">07 · Playground <span class="tick todo">○</span></a>
+    <a href="#">08 · Defense &amp; Mitigation <span class="tick todo">○</span></a>
+  </nav>
+  <div class="nt-navgrp">Assess</div>
+  <nav class="nt-nav"><a href="#">★ Final Assessment <span class="tick todo">○</span></a></nav>
+  <div class="nt-progress">
+    <div class="nt-progbar"><i></i></div>
+    <small><span>Course progress</span><span>38%</span></small>
+  </div>
+</aside>
+
+<main class="nt-main">
+  <div class="nt-topline">
+    <span class="nt-crumb">Home · File Inclusion</span>
+    <span class="nt-chip">👤 student</span>
+  </div>
+
+  <section class="nt-hero">
+    <span class="nt-tag2">NullTack Training Lab</span>
+    <h1>File Inclusion &amp; Directory Traversal</h1>
+    <p>Eight hands-on labs against a deliberately vulnerable PHP target. Read files you shouldn't, poison a log, break a weak filter — then learn to shut each one down. Capture the <b style="color:#ffd27a">NT{…}</b> flag in every lab.</p>
+  </section>
+
+  <h2 class="nt-h2">Modules</h2>
+  <div class="nt-grid">
+    <div class="nt-card"><span class="num">LAB 01</span><h3>Intro to LFI</h3><p>Include a file you were never meant to reach through an unchecked <code>?page=</code> parameter.</p><div class="foot"><span class="nt-pill pill-beg">● Beginner</span><span class="nt-badge b-done">Completed</span></div><div class="bar"><i style="width:100%"></i></div></div>
+    <div class="nt-card"><span class="num">LAB 02</span><h3>Stream Wrappers</h3><p>Disclose PHP source with <code>php://filter</code> base64 and decode the hidden credentials.</p><div class="foot"><span class="nt-pill pill-beg">● Beginner</span><span class="nt-badge b-done">Completed</span></div><div class="bar"><i style="width:100%"></i></div></div>
+    <div class="nt-card"><span class="num">LAB 03</span><h3>Remote File Inclusion</h3><p>Flip the PHP config that makes <code>data://</code> and remote URLs execute — then harden it.</p><div class="foot"><span class="nt-pill pill-int">● Intermediate</span><span class="nt-badge b-now">In progress</span></div><div class="bar"><i style="width:45%"></i></div></div>
+    <div class="nt-card"><span class="num">LAB 04</span><h3>Log &amp; Session Poisoning</h3><p>Plant PHP in a log and a session file, then include it to reach code execution.</p><div class="foot"><span class="nt-pill pill-adv">● Advanced</span><span class="nt-badge b-todo">Locked</span></div><div class="bar"><i style="width:0"></i></div></div>
+    <div class="nt-card"><span class="num">LAB 05</span><h3>Traversal &amp; Filters</h3><p>Defeat five filters, from a naive <code>str_replace</code> to a real <code>realpath</code> check.</p><div class="foot"><span class="nt-pill pill-int">● Intermediate</span><span class="nt-badge b-todo">Available</span></div><div class="bar"><i style="width:0"></i></div></div>
+    <div class="nt-card"><span class="num">LAB 06</span><h3>Extensions &amp; Null Bytes</h3><p>Why <code>%00</code> died in 2010, and the extension tricks that still work today.</p><div class="foot"><span class="nt-pill pill-int">● Intermediate</span><span class="nt-badge b-todo">Available</span></div><div class="bar"><i style="width:0"></i></div></div>
+  </div>
+</main>
+
+</div><!--/nt-app-->
+<div class="nt-foot">© 2026 NullTack — nulltack.com · For authorised use only</div>
+</body></html>

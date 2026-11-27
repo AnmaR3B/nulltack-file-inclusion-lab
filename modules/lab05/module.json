@@ -1,0 +1,41 @@
+{
+  "id": "05",
+  "slug": "traversal-and-filters",
+  "title": "Traversal & Filters",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "summary": "Defeat five filters, from a naive str_replace to a real realpath check.",
+  "endpoint": "/vuln/lab05.php",
+  "related": [
+    "Encoding",
+    "Canonicalisation \u2192 Lab 08"
+  ],
+  "objectives": [
+    "Bypass a single-pass ../ strip with nesting.",
+    "Beat a contains-based base check and a decode-after-filter flaw.",
+    "Explain why the level-4 realpath check holds."
+  ],
+  "sections": [
+    "02-theory"
+  ],
+  "challenge": "Exploit the vulnerable endpoint and submit the NT{...} flag you recover.",
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "flag",
+      "points": 100,
+      "answer_sha256": "96be3f7fb58664a912a498658dc3f2a6d6347c9ee1d26c210e8c58edfdf1f25d",
+      "hints": [
+        {
+          "text": "Each level applies a different (weak) filter. Read the level note."
+        },
+        {
+          "text": "Level 1 strips ../ once \u2014 nest it. Level 3 decodes after filtering."
+        },
+        {
+          "text": "Level 1: ....//secret/flag05.txt  \u00b7  Level 3: %252e%252e%252fsecret%252fflag05.txt"
+        }
+      ]
+    }
+  ]
+}

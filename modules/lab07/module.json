@@ -1,0 +1,38 @@
+{
+  "id": "07",
+  "slug": "playground",
+  "title": "Playground",
+  "difficulty": "intermediate",
+  "minutes": 20,
+  "summary": "Free experimentation against the target with selectable vulnerability profiles.",
+  "endpoint": "/vuln/playground.php",
+  "related": [
+    "All techniques"
+  ],
+  "objectives": [
+    "Freely combine every technique against an unfiltered target."
+  ],
+  "sections": [
+    "02-theory"
+  ],
+  "challenge": "Exploit the vulnerable endpoint and submit the NT{...} flag you recover.",
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "flag",
+      "points": 100,
+      "answer_sha256": "a9dd787e76654cf46da9ecd1924e4556c7978d930ea775db319484b844a2dbd5",
+      "hints": [
+        {
+          "text": "This is a free sandbox — every technique from Labs 01–06 works here."
+        },
+        {
+          "text": "The target has no filters. Try a simple directory traversal."
+        },
+        {
+          "text": "Try ?page=secret/flag07.txt"
+        }
+      ]
+    }
+  ]
+}

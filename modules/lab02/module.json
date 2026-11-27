@@ -1,0 +1,41 @@
+{
+  "id": "02",
+  "slug": "stream-wrappers",
+  "title": "Stream Wrappers",
+  "difficulty": "beginner",
+  "minutes": 25,
+  "summary": "Disclose PHP source with php://filter base64 and decode the hidden credentials.",
+  "endpoint": "/vuln/lab02.php",
+  "related": [
+    "Conversion filters",
+    "data:// & RFI \u2192 Lab 03"
+  ],
+  "objectives": [
+    "Explain how PHP stream wrappers turn include into a read primitive.",
+    "Use convert.base64-encode to disclose source that would otherwise execute.",
+    "Recover credentials hidden in a config file and capture the flag."
+  ],
+  "sections": [
+    "02-theory"
+  ],
+  "challenge": "Exploit the vulnerable endpoint and submit the NT{...} flag you recover.",
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "flag",
+      "points": 100,
+      "answer_sha256": "7316c6b407088ac7adf805363bd642a30c689a5da90649040f6c7332f6412444",
+      "hints": [
+        {
+          "text": "php://filter can transform a resource before it is read."
+        },
+        {
+          "text": "convert.base64-encode returns printable text instead of executing the file."
+        },
+        {
+          "text": "?page=php://filter/convert.base64-encode/resource=config then base64-decode"
+        }
+      ]
+    }
+  ]
+}

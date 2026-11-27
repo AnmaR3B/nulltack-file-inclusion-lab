@@ -1,0 +1,16 @@
+# © 2026 NullTack — nulltack.com
+/vendor/
+/storage/database/*.sqlite
+/storage/database/*.sqlite-*
+/storage/sessions/*
+/storage/logs/*
+!*/.gitkeep
+.env
+*.log
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# intentionally-vulnerable lab filesystem (self-seeds on first run; contains planted flags)
+/public/vuln/_labfs/

@@ -1,0 +1,42 @@
+{
+  "id": "03",
+  "slug": "remote-file-inclusion",
+  "title": "Remote File Inclusion",
+  "difficulty": "intermediate",
+  "minutes": 35,
+  "summary": "Flip the PHP config that makes data:// and remote URLs execute \u2014 then harden it.",
+  "endpoint": "/vuln/lab03.php",
+  "related": [
+    "allow_url_include",
+    "Config hardening \u2192 Lab 08"
+  ],
+  "objectives": [
+    "Describe how RFI and LFI share one execution mechanism.",
+    "Include a payload file so its PHP executes.",
+    "Explain the role of allow_url_include."
+  ],
+  "sections": [
+    "02-theory"
+  ],
+  "challenge": "Exploit the vulnerable endpoint and submit the NT{...} flag you recover.",
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "flag",
+      "points": 100,
+      "answer_sha256": "20d403cc89d4b71110a1b976932b03d067b57c0e8648e7d57d6f4817a92ec584",
+      "hints": [
+        {
+          "text": "A file that contains PHP runs when it is included, wherever it lives."
+        },
+        {
+          "text": "You do not need a remote server \u2014 a local payload file is included the same way."
+        },
+        {
+          "text": "?theme=remote/evil.txt"
+        }
+      ]
+    }
+  ],
+  "param": "theme"
+}

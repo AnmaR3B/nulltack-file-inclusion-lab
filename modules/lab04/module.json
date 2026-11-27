@@ -1,0 +1,41 @@
+{
+  "id": "04",
+  "slug": "log-session-poisoning",
+  "title": "Log & Session Poisoning",
+  "difficulty": "advanced",
+  "minutes": 40,
+  "summary": "Plant PHP in a log and a session file, then include it to reach code execution.",
+  "endpoint": "/vuln/lab04.php",
+  "related": [
+    "Access logs",
+    "Session files"
+  ],
+  "objectives": [
+    "Get attacker-controlled text into a server-written log.",
+    "Include the poisoned log to reach code execution.",
+    "List the real-world preconditions for the attack."
+  ],
+  "sections": [
+    "02-theory"
+  ],
+  "challenge": "Exploit the vulnerable endpoint and submit the NT{...} flag you recover.",
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "flag",
+      "points": 100,
+      "answer_sha256": "0ba74a1ba0bf3eca404f668b1322db6d54ab5f560a192aa00a672e380accfec2",
+      "hints": [
+        {
+          "text": "Your User-Agent (or the log= field) is written verbatim into the access log."
+        },
+        {
+          "text": "Write PHP into the log, then include the log file."
+        },
+        {
+          "text": "log=<?php echo file_get_contents('secret/flag04.txt'); ?> then ?page=../lab04/access.log"
+        }
+      ]
+    }
+  ]
+}

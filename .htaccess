@@ -1,0 +1,3 @@
+# NullTack File Inclusion Lab — local deployment
+# Deny directory listings; individual folders handle their own access
+Options -Indexes

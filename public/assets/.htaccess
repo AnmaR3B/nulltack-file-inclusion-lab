@@ -1,0 +1,9 @@
+# © 2026 NullTack — nulltack.com | For authorised use only. See LICENSE.
+# Static assets only. No PHP execution under assets/.
+php_flag engine off
+<IfModule mod_rewrite.c>
+    RewriteEngine Off
+</IfModule>
+<FilesMatch "\.(php|phtml|phar)$">
+    Require all denied
+</FilesMatch>

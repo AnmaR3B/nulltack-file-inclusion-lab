@@ -1,0 +1,41 @@
+{
+  "id": "01",
+  "slug": "intro-to-lfi",
+  "title": "Intro to LFI",
+  "difficulty": "beginner",
+  "minutes": 25,
+  "summary": "Include a file you were never meant to reach through an unchecked ?page= parameter.",
+  "endpoint": "/vuln/lab01.php",
+  "related": [
+    "Read vs execute",
+    "Path basics"
+  ],
+  "objectives": [
+    "Explain why a base-directory prefix does not stop ../ traversal.",
+    "Read a file outside the intended directory via LFI.",
+    "Capture the planted flag."
+  ],
+  "sections": [
+    "02-theory"
+  ],
+  "challenge": "Exploit the vulnerable endpoint and submit the NT{...} flag you recover.",
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "flag",
+      "points": 100,
+      "answer_sha256": "03e1da818b1b72a8cdcb9505ce92ef4e7e9d82b14557cc7923aeb2d3cd32c658",
+      "hints": [
+        {
+          "text": "The page name goes straight into include() with no checks."
+        },
+        {
+          "text": "Directory traversal (../) climbs out of the pages/ folder."
+        },
+        {
+          "text": "Try ?page=../secret/flag01.txt"
+        }
+      ]
+    }
+  ]
+}

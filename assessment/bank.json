@@ -1,0 +1,846 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "module": "01",
+      "type": "mcq",
+      "prompt": "Which PHP construct makes file inclusion dangerous by *executing* the included file?",
+      "options": [
+        {
+          "id": "a",
+          "label": "readfile()"
+        },
+        {
+          "id": "b",
+          "label": "file_get_contents()"
+        },
+        {
+          "id": "c",
+          "label": "include()"
+        },
+        {
+          "id": "d",
+          "label": "fopen()"
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explain": "include/require execute PHP in the target; readfile and file_get_contents only read bytes."
+    },
+    {
+      "id": "q2",
+      "module": "01",
+      "type": "mcq",
+      "prompt": "A script runs include('pages/'.$_GET['p']). Why doesn't the 'pages/' prefix stop traversal?",
+      "options": [
+        {
+          "id": "a",
+          "label": "PHP ignores prefixes"
+        },
+        {
+          "id": "b",
+          "label": "../ sequences resolve the whole path and climb out"
+        },
+        {
+          "id": "c",
+          "label": "include only allows absolute paths"
+        },
+        {
+          "id": "d",
+          "label": "the prefix is stripped automatically"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explain": "include resolves the full string; ../ walks up past pages/."
+    },
+    {
+      "id": "q3",
+      "module": "01",
+      "type": "mcq",
+      "prompt": "On a Windows/XAMPP target, the closest equivalent of /etc/passwd for a quick LFI proof is:",
+      "options": [
+        {
+          "id": "a",
+          "label": "C:\\Windows\\win.ini"
+        },
+        {
+          "id": "b",
+          "label": "C:\\passwd"
+        },
+        {
+          "id": "c",
+          "label": "/etc/passwd"
+        },
+        {
+          "id": "d",
+          "label": "C:\\boot.ini only"
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explain": "win.ini is world-readable and always present on Windows."
+    },
+    {
+      "id": "q4",
+      "module": "02",
+      "type": "mcq",
+      "prompt": "php://filter/convert.base64-encode/resource=config returns:",
+      "options": [
+        {
+          "id": "a",
+          "label": "the executed output of config.php"
+        },
+        {
+          "id": "b",
+          "label": "the base64-encoded source of config.php"
+        },
+        {
+          "id": "c",
+          "label": "nothing on PHP 8"
+        },
+        {
+          "id": "d",
+          "label": "a parse error"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explain": "The filter encodes the file's bytes, disclosing source instead of running it."
+    },
+    {
+      "id": "q5",
+      "module": "02",
+      "type": "mcq",
+      "prompt": "Does php://filter require any special php.ini setting to work?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Yes, allow_url_include"
+        },
+        {
+          "id": "b",
+          "label": "Yes, allow_url_fopen"
+        },
+        {
+          "id": "c",
+          "label": "No, it is a local wrapper"
+        },
+        {
+          "id": "d",
+          "label": "Only on PHP 7"
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explain": "php://filter is local and works with default settings on PHP 8."
+    },
+    {
+      "id": "q6",
+      "module": "02",
+      "type": "mcq",
+      "prompt": "Which string filter was REMOVED in PHP 8.0?",
+      "options": [
+        {
+          "id": "a",
+          "label": "string.rot13"
+        },
+        {
+          "id": "b",
+          "label": "string.toupper"
+        },
+        {
+          "id": "c",
+          "label": "string.strip_tags"
+        },
+        {
+          "id": "d",
+          "label": "string.tolower"
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explain": "string.strip_tags was deprecated in 7.3 and removed in 8.0."
+    },
+    {
+      "id": "q7",
+      "module": "03",
+      "type": "mcq",
+      "prompt": "Classic RFI (?page=http://evil/shell.txt) requires which directive?",
+      "options": [
+        {
+          "id": "a",
+          "label": "allow_url_fopen only"
+        },
+        {
+          "id": "b",
+          "label": "allow_url_include=On"
+        },
+        {
+          "id": "c",
+          "label": "display_errors=On"
+        },
+        {
+          "id": "d",
+          "label": "open_basedir unset"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explain": "Remote wrappers only execute through include when allow_url_include is On."
+    },
+    {
+      "id": "q8",
+      "module": "03",
+      "type": "mcq",
+      "prompt": "Since which version has allow_url_include defaulted to Off?",
+      "options": [
+        {
+          "id": "a",
+          "label": "PHP 5.2"
+        },
+        {
+          "id": "b",
+          "label": "PHP 7.0"
+        },
+        {
+          "id": "c",
+          "label": "PHP 8.0"
+        },
+        {
+          "id": "d",
+          "label": "it has always been On"
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explain": "Off by default since PHP 5.2; deprecated since 7.4."
+    },
+    {
+      "id": "q9",
+      "module": "03",
+      "type": "mcq",
+      "prompt": "Why can a *local* .txt file still give code execution via include?",
+      "options": [
+        {
+          "id": "a",
+          "label": "txt files are executable"
+        },
+        {
+          "id": "b",
+          "label": "include runs any PHP inside the file it loads"
+        },
+        {
+          "id": "c",
+          "label": "PHP auto-renames it"
+        },
+        {
+          "id": "d",
+          "label": "only with allow_url_include"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explain": "include executes PHP in whatever file it loads, regardless of extension or location."
+    },
+    {
+      "id": "q10",
+      "module": "04",
+      "type": "mcq",
+      "prompt": "In log poisoning, how does the attacker's PHP get executed?",
+      "options": [
+        {
+          "id": "a",
+          "label": "the log runs on write"
+        },
+        {
+          "id": "b",
+          "label": "the file-inclusion bug includes the log as PHP"
+        },
+        {
+          "id": "c",
+          "label": "Apache executes logs"
+        },
+        {
+          "id": "d",
+          "label": "cron runs it"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explain": "The log is written with attacker PHP, then included via the LFI and parsed."
+    },
+    {
+      "id": "q11",
+      "module": "04",
+      "type": "mcq",
+      "prompt": "On a well-configured Ubuntu host, why does log poisoning via access.log often fail?",
+      "options": [
+        {
+          "id": "a",
+          "label": "logs are encrypted"
+        },
+        {
+          "id": "b",
+          "label": "the web user cannot read root:adm 0640 logs"
+        },
+        {
+          "id": "c",
+          "label": "Apache blocks it"
+        },
+        {
+          "id": "d",
+          "label": "PHP 8 disables it"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explain": "Default log permissions keep www-data from reading the log at all."
+    },
+    {
+      "id": "q12",
+      "module": "04",
+      "type": "multi",
+      "prompt": "Which files are realistic poisoning targets for LFI-to-RCE? (choose all)",
+      "options": [
+        {
+          "id": "a",
+          "label": "Apache access log"
+        },
+        {
+          "id": "b",
+          "label": "PHP session file"
+        },
+        {
+          "id": "c",
+          "label": "/etc/hostname"
+        },
+        {
+          "id": "d",
+          "label": "the PHP binary"
+        }
+      ],
+      "answer": [
+        "a",
+        "b"
+      ],
+      "explain": "Both store attacker-influenced text that an include will execute; the others don't."
+    },
+    {
+      "id": "q13",
+      "module": "05",
+      "type": "mcq",
+      "prompt": "str_replace('../','',$p) applied once is bypassed by:",
+      "options": [
+        {
+          "id": "a",
+          "label": "%00"
+        },
+        {
+          "id": "b",
+          "label": "....//"
+        },
+        {
+          "id": "c",
+          "label": "a leading slash"
+        },
+        {
+          "id": "d",
+          "label": "nothing, it is safe"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explain": "The inner ../ is removed, and ....// collapses back to ../."
+    },
+    {
+      "id": "q14",
+      "module": "05",
+      "type": "mcq",
+      "prompt": "Does a single URL-encoded %2e%2e%2f bypass a str_replace('../') filter on $_GET?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Yes always"
+        },
+        {
+          "id": "b",
+          "label": "No \u2014 PHP decodes $_GET before the filter runs"
+        },
+        {
+          "id": "c",
+          "label": "Only on Windows"
+        },
+        {
+          "id": "d",
+          "label": "Only with mbstring"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explain": "The query string is decoded before your code sees it, so the filter still matches ../."
+    },
+    {
+      "id": "q15",
+      "module": "05",
+      "type": "mcq",
+      "prompt": "The reliable fix in level 4 is:",
+      "options": [
+        {
+          "id": "a",
+          "label": "basename()"
+        },
+        {
+          "id": "b",
+          "label": "blacklisting ../"
+        },
+        {
+          "id": "c",
+          "label": "realpath() then str_starts_with(base)"
+        },
+        {
+          "id": "d",
+          "label": "urldecode twice"
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explain": "Canonicalise then confirm the resolved path stays under the base directory."
+    },
+    {
+      "id": "q16",
+      "module": "05",
+      "type": "mcq",
+      "prompt": "str_starts_with vs strpos for a base-directory check matters because:",
+      "options": [
+        {
+          "id": "a",
+          "label": "strpos is slower"
+        },
+        {
+          "id": "b",
+          "label": "contains() lets the base string sit anywhere in the path"
+        },
+        {
+          "id": "c",
+          "label": "they are identical"
+        },
+        {
+          "id": "d",
+          "label": "strpos is removed in PHP 8"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explain": "A contains check passes if the base appears anywhere, not only at the start."
+    },
+    {
+      "id": "q17",
+      "module": "06",
+      "type": "mcq",
+      "prompt": "The %00 null-byte extension bypass was fixed in:",
+      "options": [
+        {
+          "id": "a",
+          "label": "PHP 5.3.4"
+        },
+        {
+          "id": "b",
+          "label": "PHP 7.0"
+        },
+        {
+          "id": "c",
+          "label": "PHP 8.0"
+        },
+        {
+          "id": "d",
+          "label": "it still works"
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explain": "Fixed December 2010 in 5.3.4; on PHP 8 a NUL makes include fail."
+    },
+    {
+      "id": "q18",
+      "module": "06",
+      "type": "mcq",
+      "prompt": "What does file_get_contents do with a NUL byte in the path on PHP 8?",
+      "options": [
+        {
+          "id": "a",
+          "label": "truncates at the NUL"
+        },
+        {
+          "id": "b",
+          "label": "throws a ValueError"
+        },
+        {
+          "id": "c",
+          "label": "ignores it"
+        },
+        {
+          "id": "d",
+          "label": "reads /dev/null"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explain": "Filesystem functions reject embedded NUL bytes with a ValueError."
+    },
+    {
+      "id": "q19",
+      "module": "06",
+      "type": "mcq",
+      "prompt": "An extension allowlist (accept .txt/.php) fails to stop traversal because:",
+      "options": [
+        {
+          "id": "a",
+          "label": "it blocks nothing"
+        },
+        {
+          "id": "b",
+          "label": "it never checks for ../ in the path"
+        },
+        {
+          "id": "c",
+          "label": "PHP ignores it"
+        },
+        {
+          "id": "d",
+          "label": "it only runs on Windows"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explain": "Validating the extension says nothing about directory traversal."
+    },
+    {
+      "id": "q20",
+      "module": "07",
+      "type": "mcq",
+      "prompt": "Which technique reads a file's source without executing it?",
+      "options": [
+        {
+          "id": "a",
+          "label": "data:// inclusion"
+        },
+        {
+          "id": "b",
+          "label": "php://filter base64-encode"
+        },
+        {
+          "id": "c",
+          "label": "log poisoning"
+        },
+        {
+          "id": "d",
+          "label": "session poisoning"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explain": "The base64 filter discloses source; the others aim at execution."
+    },
+    {
+      "id": "q21",
+      "module": "08",
+      "type": "multi",
+      "prompt": "Which controls reliably prevent file inclusion? (choose all)",
+      "options": [
+        {
+          "id": "a",
+          "label": "Allowlist map (key to filename)"
+        },
+        {
+          "id": "b",
+          "label": "str_replace('../')"
+        },
+        {
+          "id": "c",
+          "label": "realpath + prefix check"
+        },
+        {
+          "id": "d",
+          "label": "appending .php"
+        }
+      ],
+      "answer": [
+        "a",
+        "c"
+      ],
+      "explain": "Only the allowlist map and canonicalise-then-compare hold; the others are bypassable."
+    },
+    {
+      "id": "q22",
+      "module": "08",
+      "type": "mcq",
+      "prompt": "realpath() returns false when:",
+      "options": [
+        {
+          "id": "a",
+          "label": "the path is absolute"
+        },
+        {
+          "id": "b",
+          "label": "the file does not exist"
+        },
+        {
+          "id": "c",
+          "label": "the path has ../"
+        },
+        {
+          "id": "d",
+          "label": "always on Windows"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explain": "Missing files return false \u2014 unchecked, this skips your boundary test."
+    },
+    {
+      "id": "q23",
+      "module": "08",
+      "type": "mcq",
+      "prompt": "Which php.ini setting best limits the blast radius of an LFI?",
+      "options": [
+        {
+          "id": "a",
+          "label": "display_errors=On"
+        },
+        {
+          "id": "b",
+          "label": "open_basedir set to the app root"
+        },
+        {
+          "id": "c",
+          "label": "allow_url_include=On"
+        },
+        {
+          "id": "d",
+          "label": "expose_php=On"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explain": "open_basedir confines file access to a directory tree."
+    },
+    {
+      "id": "q24",
+      "module": "08",
+      "type": "mcq",
+      "prompt": "Best defence when the user only needs to pick from known pages:",
+      "options": [
+        {
+          "id": "a",
+          "label": "regex-filter the path"
+        },
+        {
+          "id": "b",
+          "label": "an ID-to-file allowlist map"
+        },
+        {
+          "id": "c",
+          "label": "trust the input"
+        },
+        {
+          "id": "d",
+          "label": "basename only"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explain": "If the user supplies a key, not a path, traversal is impossible."
+    },
+    {
+      "id": "q25",
+      "module": "01",
+      "type": "mcq",
+      "prompt": "Directory traversal is primarily a ______ primitive.",
+      "options": [
+        {
+          "id": "a",
+          "label": "write"
+        },
+        {
+          "id": "b",
+          "label": "read"
+        },
+        {
+          "id": "c",
+          "label": "execute"
+        },
+        {
+          "id": "d",
+          "label": "delete"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explain": "Traversal reads files; execution needs include of PHP content."
+    },
+    {
+      "id": "q26",
+      "module": "02",
+      "type": "mcq",
+      "prompt": "After base64-encoding a config file, the attacker must:",
+      "options": [
+        {
+          "id": "a",
+          "label": "nothing, it's plaintext"
+        },
+        {
+          "id": "b",
+          "label": "base64-decode the output"
+        },
+        {
+          "id": "c",
+          "label": "run it through PHP"
+        },
+        {
+          "id": "d",
+          "label": "gzip it"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explain": "Decode the returned base64 to recover the source."
+    },
+    {
+      "id": "q27",
+      "module": "03",
+      "type": "mcq",
+      "prompt": "data://text/plain,<?php ...?> executes only when:",
+      "options": [
+        {
+          "id": "a",
+          "label": "always"
+        },
+        {
+          "id": "b",
+          "label": "allow_url_include=On"
+        },
+        {
+          "id": "c",
+          "label": "allow_url_fopen=Off"
+        },
+        {
+          "id": "d",
+          "label": "never on PHP"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explain": "data:// is gated by allow_url_include just like http://."
+    },
+    {
+      "id": "q28",
+      "module": "05",
+      "type": "mcq",
+      "prompt": "Level 3's flaw is that it:",
+      "options": [
+        {
+          "id": "a",
+          "label": "blocks everything"
+        },
+        {
+          "id": "b",
+          "label": "decodes input AFTER filtering"
+        },
+        {
+          "id": "c",
+          "label": "uses realpath"
+        },
+        {
+          "id": "d",
+          "label": "checks the extension"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explain": "Decoding after the filter lets double-encoded sequences become ../ afterwards."
+    },
+    {
+      "id": "q29",
+      "module": "06",
+      "type": "mcq",
+      "prompt": "On Windows, which also defeats naive extension checks?",
+      "options": [
+        {
+          "id": "a",
+          "label": "trailing dot: report.php."
+        },
+        {
+          "id": "b",
+          "label": "adding spaces only"
+        },
+        {
+          "id": "c",
+          "label": "uppercase URL"
+        },
+        {
+          "id": "d",
+          "label": "none"
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explain": "Windows strips trailing dots, so report.php. resolves to report.php."
+    },
+    {
+      "id": "q30",
+      "module": "04",
+      "type": "mcq",
+      "prompt": "Session poisoning differs from log poisoning mainly in:",
+      "options": [
+        {
+          "id": "a",
+          "label": "it cannot cause RCE"
+        },
+        {
+          "id": "b",
+          "label": "the sink file is the PHP session file"
+        },
+        {
+          "id": "c",
+          "label": "it needs allow_url_include"
+        },
+        {
+          "id": "d",
+          "label": "it only reads files"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explain": "Same include-the-attacker-controlled-file idea, but the session file is the vector."
+    }
+  ]
+}
